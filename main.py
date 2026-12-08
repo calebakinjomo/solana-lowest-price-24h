@@ -16,6 +16,8 @@ import os
 ENTRY = "$56.90 \u2014 SOL broke $60 and trails BTC while down 19% in a week; sellers press the $58 low toward $57 support."
 
 def main():
+    if not 1 <= len(ENTRY) <= 180 or "\n" in ENTRY:
+        raise ValueError("entry must be a single line of 1-180 chars")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
